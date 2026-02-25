@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import String, text
+from sqlalchemy import String, UniqueConstraint, text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
@@ -12,6 +12,7 @@ from app.db.base import Base
 
 class Employee(Base):
     __tablename__ = "employees"
+    __table_args__ = (UniqueConstraint("employee_id", name="uq_employees_employee_id"),)
 
     id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
@@ -19,7 +20,7 @@ class Employee(Base):
         default=uuid.uuid4,
         server_default=text("gen_random_uuid()"),
     )
-    employee_id: Mapped[str] = mapped_column(String(255), unique=True, nullable=False, index=True)
+    employee_id: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
     full_name: Mapped[str] = mapped_column(String(255), nullable=False)
     email: Mapped[str] = mapped_column(String(255), nullable=False)
     department: Mapped[str] = mapped_column(String(255), nullable=False)

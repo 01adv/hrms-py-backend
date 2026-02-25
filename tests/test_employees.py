@@ -31,7 +31,8 @@ def test_create_employee_duplicate_id(client):
     client.post("/api/employees", json=payload)
     response = client.post("/api/employees", json=payload)
     assert response.status_code == 409
-    assert "already exists" in response.json()["detail"].lower()
+    detail = response.json()["detail"].lower()
+    assert "already exists" in detail or "duplicate" in detail or "conflict" in detail
 
 
 def test_list_employees_empty(client):

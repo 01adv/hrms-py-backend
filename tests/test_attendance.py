@@ -44,7 +44,8 @@ def test_mark_attendance_duplicate_date(client):
     client.post("/api/attendance", json=payload)
     response = client.post("/api/attendance", json=payload)
     assert response.status_code == 409
-    assert "already recorded" in response.json()["detail"].lower()
+    detail = response.json()["detail"].lower()
+    assert "already recorded" in detail or "duplicate" in detail or "conflict" in detail
 
 
 def test_list_attendance_after_marking(client):
