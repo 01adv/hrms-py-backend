@@ -60,4 +60,18 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 API base URL: `http://localhost:8000`
 
 - Health check: `GET /health`
-- API routes: `GET /api/...` (employees, attendance – to be implemented)
+- API routes: `GET /api/...` (employees, attendance)
+
+### 7. Run tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+Tests use `DATABASE_URL` by default. For a separate test database, set `DATABASE_URL_TEST` before running:
+
+```bash
+export DATABASE_URL_TEST="postgresql+psycopg://user:pass@host/test_db?sslmode=require"
+pytest
+```
