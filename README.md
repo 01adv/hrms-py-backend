@@ -69,9 +69,17 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-Tests use `DATABASE_URL` by default. For a separate test database, set `DATABASE_URL_TEST` before running:
+Tests use `DATABASE_URL` by default. For a separate test database, add `DATABASE_URL_TEST` to `.env` or export it:
 
 ```bash
 export DATABASE_URL_TEST="postgresql+psycopg://user:pass@host/test_db?sslmode=require"
 pytest
 ```
+
+See [docs/3-pytest-testing.md](docs/3-pytest-testing.md) for fixture details, coverage, and commands.
+
+## Documentation
+
+- [1. Initial Setup](docs/1-initial-setup.md) – Project scaffold, schema, config
+- [2. API Development](docs/2-api-development.md) – REST endpoints, request/response shapes
+- [3. Pytest Testing](docs/3-pytest-testing.md) – Test setup, fixtures, coverage
