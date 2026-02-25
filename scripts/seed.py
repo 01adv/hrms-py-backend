@@ -1,7 +1,7 @@
 """Seed script for dummy employees and attendance data."""
 
 import os
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 from dotenv import load_dotenv
 
@@ -37,7 +37,8 @@ def seed() -> None:
             db.add(emp)
         db.commit()
 
-        today = date.today()
+        # Use UTC to match frontend and list endpoint
+        today = datetime.now(timezone.utc).date()
         for emp in db.query(Employee).all():
             for i in range(7):
                 d = today - timedelta(days=i)
