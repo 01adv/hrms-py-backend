@@ -43,7 +43,15 @@ Required:
 alembic upgrade head
 ```
 
-### 5. Start the server
+### 5. (Optional) Seed dummy data
+
+```bash
+python -m scripts.seed
+```
+
+Seeds 10 employees and 7 days of attendance per employee.
+
+### 6. Start the server
 
 ```bash
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
