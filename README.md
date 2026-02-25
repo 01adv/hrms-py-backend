@@ -1,0 +1,55 @@
+# HRMS Lite – Python Backend
+
+FastAPI backend for the HRMS Lite application. Uses PostgreSQL (Neon), SQLAlchemy 2.x (sync), and Alembic for migrations.
+
+## Tech stack
+
+- **Framework**: FastAPI + Uvicorn
+- **ORM**: SQLAlchemy 2.x (sync)
+- **Migrations**: Alembic
+- **Database**: PostgreSQL (psycopg3), e.g. Neon
+
+## Local setup
+
+### 1. Create virtual environment
+
+```bash
+python -m venv .venv
+source .venv/bin/activate   # On Windows: .venv\Scripts\activate
+```
+
+### 2. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Configure environment
+
+Copy `.env.example` to `.env` and set your values:
+
+```bash
+cp .env.example .env
+```
+
+Required:
+
+- `DATABASE_URL` – PostgreSQL connection string (e.g. Neon), e.g. `postgresql+psycopg://user:pass@host/db?sslmode=require`
+- `CORS_ORIGINS` – Comma-separated origins (default: `http://localhost:3000`)
+
+### 4. Run migrations
+
+```bash
+alembic upgrade head
+```
+
+### 5. Start the server
+
+```bash
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+API base URL: `http://localhost:8000`
+
+- Health check: `GET /health`
+- API routes: `GET /api/...` (employees, attendance – to be implemented)
